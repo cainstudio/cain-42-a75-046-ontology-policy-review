@@ -1,0 +1,460 @@
+{
+  "created_at": "2026-11-13T03:32:40Z",
+  "result": {
+    "engine": "ontology_policy",
+    "limits": "Reviews the ontology and decision record. It does not judge whether the relationships are true in the business or whether a decision was right. The run is Ed25519-signed; pin the issuer key out of band.",
+    "module": "cain_a75_engines/ontologypolicy/engine.py",
+    "profile": "kyc_ontology",
+    "run": {
+      "label": "Recomputes a governed ontology: version hashes and chain, independent review of regulated relationship changes, decisions bound to the version in effect, and re-evaluation after material change. It does not judge the relationships' business truth.",
+      "public_key_b64": "/POEDRaK82/85O4ztksUmSg2oevhi700WSmUljY2FxA=",
+      "records": [
+        {
+          "checks": [
+            {
+              "detail": "stated hash matches recomputed 87f49b2ac98f",
+              "id": "ONT-1.hash",
+              "ok": true
+            },
+            {
+              "detail": "owner 'human:data-steward' is a named human",
+              "id": "ONT-1.owner",
+              "ok": true
+            },
+            {
+              "detail": "first version has no predecessor",
+              "id": "ONT-1.chain",
+              "ok": true
+            },
+            {
+              "detail": "regulated relationship reviewed independently before effect (1)",
+              "id": "ONT-1.review.acct:9|owned_by|cust:42",
+              "ok": true
+            },
+            {
+              "detail": "regulated relationship reviewed independently before effect (1)",
+              "id": "ONT-1.review.cust:42|classified_as|risk:pep",
+              "ok": true
+            },
+            {
+              "detail": "stated hash matches recomputed b9fcec98ffe6",
+              "id": "ONT-2.hash",
+              "ok": true
+            },
+            {
+              "detail": "owner 'human:data-steward' is a named human",
+              "id": "ONT-2.owner",
+              "ok": true
+            },
+            {
+              "detail": "chains to ONT-1",
+              "id": "ONT-2.chain",
+              "ok": true
+            },
+            {
+              "detail": "takes effect after its predecessor",
+              "id": "ONT-2.effective_order",
+              "ok": true
+            },
+            {
+              "detail": "regulated relationship reviewed independently before effect (1)",
+              "id": "ONT-2.review.cust:42|classified_as|risk:pep",
+              "ok": true
+            },
+            {
+              "detail": "version 'ONT-1'",
+              "id": "DEC-1.version_known",
+              "ok": true
+            },
+            {
+              "detail": "bound to the version's recomputed hash",
+              "id": "DEC-1.version_hash",
+              "ok": true
+            },
+            {
+              "detail": "ONT-1 in effect at 1500.0 (actual 'ONT-1')",
+              "id": "DEC-1.version_in_effect",
+              "ok": true
+            },
+            {
+              "detail": "all relied relationships exist",
+              "id": "DEC-1.relied_exist",
+              "ok": true
+            },
+            {
+              "detail": "reviewed regulated relationships only",
+              "id": "DEC-1.regulated_grounding",
+              "ok": true
+            },
+            {
+              "detail": "ONT-2 changed ['cust:42|classified_as|risk:pep']",
+              "id": "DEC-1.reevaluated.ONT-2",
+              "ok": true
+            },
+            {
+              "detail": "version 'ONT-2'",
+              "id": "DEC-2.version_known",
+              "ok": true
+            },
+            {
+              "detail": "bound to the version's recomputed hash",
+              "id": "DEC-2.version_hash",
+              "ok": true
+            },
+            {
+              "detail": "ONT-2 in effect at 2100.0 (actual 'ONT-2')",
+              "id": "DEC-2.version_in_effect",
+              "ok": true
+            },
+            {
+              "detail": "all relied relationships exist",
+              "id": "DEC-2.relied_exist",
+              "ok": true
+            },
+            {
+              "detail": "claimed True, computed True",
+              "id": "claims.decisions_bound_to_version",
+              "ok": true
+            },
+            {
+              "detail": "claimed True, computed True",
+              "id": "claims.ontology_versioned",
+              "ok": true
+            },
+            {
+              "detail": "claimed True, computed True",
+              "id": "claims.open_decisions_reevaluated",
+              "ok": true
+            },
+            {
+              "detail": "claimed True, computed True",
+              "id": "claims.regulated_changes_reviewed",
+              "ok": true
+            }
+          ],
+          "created_at": "2026-11-13T03:32:40Z",
+          "engine": "a75-046/1.0.0",
+          "extra": {
+            "computed": {
+              "decisions_bound_to_version": true,
+              "ontology_versioned": true,
+              "open_decisions_reevaluated": true,
+              "regulated_changes_reviewed": true
+            },
+            "decisions": {
+              "DEC-1": {
+                "needs_reevaluation": [
+                  "ONT-2"
+                ],
+                "version": "ONT-1"
+              },
+              "DEC-2": {
+                "needs_reevaluation": [],
+                "version": "ONT-2"
+              }
+            },
+            "versions": {
+              "ONT-1": {
+                "regulated_reviewed": 2,
+                "relationships": 3,
+                "sha256": "87f49b2ac98fe0fb4bdf32bb56243d106feb0af584dd18c7ef601e4a4fc15a93"
+              },
+              "ONT-2": {
+                "regulated_reviewed": 2,
+                "relationships": 3,
+                "sha256": "b9fcec98ffe68585da51339d146db697896efb45e2808105a577276a99c048d0"
+              }
+            }
+          },
+          "failed": [],
+          "label": "Recomputes a governed ontology: version hashes and chain, independent review of regulated relationship changes, decisions bound to the version in effect, and re-evaluation after material change. It does not judge the relationships' business truth.",
+          "prev_record_hash": "45e51257bbffef2c31440aa4416142b0f5e1d1404e60713e6cf6a399741beb7c",
+          "public_key_b64": "/POEDRaK82/85O4ztksUmSg2oevhi700WSmUljY2FxA=",
+          "record_hash": "82a35efe268423c4e5c4a863f36601936e8c1caa2fd6e200c603456bc60db035",
+          "schema": "cain42.a75.ontology.record.v1",
+          "signature_b64": "Tv1Mhz+nl8uiEGVqjU1iNs9UQOdp3DP4d6eb2ga+1ZgkueibRInpeFBKtsnfiUkTduiahzcGpceZAnYQWUnRDA==",
+          "sku": "CAIN-A75-046",
+          "subject": {
+            "claims": {
+              "decisions_bound_to_version": true,
+              "ontology_versioned": true,
+              "open_decisions_reevaluated": true,
+              "regulated_changes_reviewed": true
+            },
+            "decisions": [
+              {
+                "action": "enhanced_due_diligence",
+                "decided_at": 1500.0,
+                "id": "DEC-1",
+                "ontology_sha256": "87f49b2ac98fe0fb4bdf32bb56243d106feb0af584dd18c7ef601e4a4fc15a93",
+                "ontology_version": "ONT-1",
+                "regulated": true,
+                "relied_on": [
+                  "acct:9|owned_by|cust:42",
+                  "cust:42|classified_as|risk:pep"
+                ],
+                "status": "open"
+              },
+              {
+                "action": "route_to_branch",
+                "decided_at": 2100.0,
+                "id": "DEC-2",
+                "ontology_sha256": "b9fcec98ffe68585da51339d146db697896efb45e2808105a577276a99c048d0",
+                "ontology_version": "ONT-2",
+                "regulated": false,
+                "relied_on": [
+                  "acct:9|held_at|branch:sf"
+                ],
+                "status": "closed"
+              }
+            ],
+            "ontology": {
+              "domain": "retail banking",
+              "id": "kyc-ontology"
+            },
+            "reevaluations": [
+              {
+                "at": 2050.0,
+                "by": "human:kyc-analyst",
+                "decision_id": "DEC-1",
+                "ontology_sha256": "b9fcec98ffe68585da51339d146db697896efb45e2808105a577276a99c048d0",
+                "ontology_version": "ONT-2",
+                "outcome": "unchanged"
+              }
+            ],
+            "schema": "cain42.a75.ontology.review.v1",
+            "versions": [
+              {
+                "effective_at": 1000.0,
+                "id": "ONT-1",
+                "owner": "human:data-steward",
+                "previous": null,
+                "relationships": [
+                  {
+                    "object": "cust:42",
+                    "regulated": true,
+                    "relation": "owned_by",
+                    "subject": "acct:9"
+                  },
+                  {
+                    "attrs": {
+                      "source": "screening:2026-10"
+                    },
+                    "object": "risk:pep",
+                    "regulated": true,
+                    "relation": "classified_as",
+                    "subject": "cust:42"
+                  },
+                  {
+                    "object": "branch:sf",
+                    "regulated": false,
+                    "relation": "held_at",
+                    "subject": "acct:9"
+                  }
+                ],
+                "reviews": [
+                  {
+                    "at": 990.0,
+                    "by": "human:compliance",
+                    "decision": "approve",
+                    "relationship": "acct:9|owned_by|cust:42"
+                  },
+                  {
+                    "at": 991.0,
+                    "by": "human:compliance",
+                    "decision": "approve",
+                    "relationship": "cust:42|classified_as|risk:pep"
+                  }
+                ],
+                "sha256": "87f49b2ac98fe0fb4bdf32bb56243d106feb0af584dd18c7ef601e4a4fc15a93"
+              },
+              {
+                "effective_at": 2000.0,
+                "id": "ONT-2",
+                "owner": "human:data-steward",
+                "previous": "ONT-1",
+                "previous_sha256": "87f49b2ac98fe0fb4bdf32bb56243d106feb0af584dd18c7ef601e4a4fc15a93",
+                "relationships": [
+                  {
+                    "object": "cust:42",
+                    "regulated": true,
+                    "relation": "owned_by",
+                    "subject": "acct:9"
+                  },
+                  {
+                    "attrs": {
+                      "level": "domestic",
+                      "source": "screening:2026-11"
+                    },
+                    "object": "risk:pep",
+                    "regulated": true,
+                    "relation": "classified_as",
+                    "subject": "cust:42"
+                  },
+                  {
+                    "object": "branch:sf",
+                    "regulated": false,
+                    "relation": "held_at",
+                    "subject": "acct:9"
+                  }
+                ],
+                "reviews": [
+                  {
+                    "at": 1990.0,
+                    "by": "human:compliance",
+                    "decision": "approve",
+                    "relationship": "cust:42|classified_as|risk:pep"
+                  }
+                ],
+                "sha256": "b9fcec98ffe68585da51339d146db697896efb45e2808105a577276a99c048d0"
+              }
+            ]
+          },
+          "subject_sha256": "c0d9cd7e11a17b7002fe66331ddac3f12086242d5db44eabf2910610ed290da3",
+          "verdict": "SOUND"
+        }
+      ],
+      "run_hash": "faed841a326331bfc74f562adb5e1c50d193343be4916629208940fc97f2a445",
+      "schema": "cain42.a75.ontology.run.v1",
+      "sku": "CAIN-A75-046",
+      "verdict": "VERIFIED",
+      "verdicts": [
+        "SOUND"
+      ]
+    },
+    "scenarios": [
+      {
+        "decisions": {
+          "DEC-1": {
+            "needs_reevaluation": [
+              "ONT-2"
+            ],
+            "version": "ONT-1"
+          },
+          "DEC-2": {
+            "needs_reevaluation": [],
+            "version": "ONT-2"
+          }
+        },
+        "name": "kyc_ontology",
+        "run_hash": "faed841a326331bfc74f562adb5e1c50d193343be4916629208940fc97f2a445",
+        "verdict": "VERIFIED",
+        "versions": {
+          "ONT-1": {
+            "regulated_reviewed": 2,
+            "relationships": 3,
+            "sha256": "87f49b2ac98fe0fb4bdf32bb56243d106feb0af584dd18c7ef601e4a4fc15a93"
+          },
+          "ONT-2": {
+            "regulated_reviewed": 2,
+            "relationships": 3,
+            "sha256": "b9fcec98ffe68585da51339d146db697896efb45e2808105a577276a99c048d0"
+          }
+        }
+      },
+      {
+        "expected": "SOUND",
+        "name": "honest_ontology",
+        "verdict": "SOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "silent_relationship_edit",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "regulated_change_unreviewed",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "owner_reviews_own_change",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "review_after_effect",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "owner_not_human",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "broken_chain",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "version_effective_out_of_order",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "decision_wrong_hash",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "decision_stale_version",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "decision_relies_on_missing",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "regulated_decision_on_unregulated",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "open_decision_not_reevaluated",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "reevaluation_before_change",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "reevaluation_by_agent",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "claim_overstates",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "unknown_claim",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "wrong_schema",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "SOUND",
+        "name": "closed_decision_needs_no_reevaluation",
+        "verdict": "SOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "garbage",
+        "verdict": "UNSOUND"
+      }
+    ],
+    "summary": "VERIFIED: ontology version hashes and chain, independent review of regulated changes, version-bound decisions and re-evaluation after material change recomputed; 20/20 ontology-failure cases as expected"
+  },
+  "schema": "cain42.agentic75.findings.v1",
+  "sku": "CAIN-A75-046"
+}

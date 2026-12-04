@@ -1,0 +1,11 @@
+{
+  "files": {
+    "public_key.txt": "59d8a5369a8f8e00b68a4713c92011bf553c41264edf2bc5d116e980fe17c89c",
+    "report.md": "119b18faec79cd52998c323fdff8abd434ab04d5d803bca06d346871a2f13a63",
+    "run.json": "c421f1517cea13dc1bcd23fa83b3c0f22aad380ebfa2e56dbf8593bdb0d2061e",
+    "verify_offline.py": "e0c10d6055774f178370c534ce758bece4b9f8b690859c15b7ab32b3f0e79f72"
+  },
+  "schema": "cain42.a75.ontology.bundle.v1",
+  "sku": "CAIN-A75-046",
+  "verify": "python3 verify_offline.py run.json --pinned-key /POEDRaK82/85O4ztksUmSg2oevhi700WSmUljY2FxA="
+}

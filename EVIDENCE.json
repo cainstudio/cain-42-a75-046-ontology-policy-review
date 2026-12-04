@@ -1,0 +1,62 @@
+{
+ "sku": "CAIN-A75-046",
+ "product": "Ontology & Policy Review",
+ "status": "DELIVERABLE",
+ "evidence_class": "LIBRARY",
+ "parent_bundle": "agentic-75-products-2026-11-12",
+ "parent_bundle_seal": null,
+ "parent_bundle_note": "The Agentic-75 bundle predates the current OMEGA seal scheme and is not in the public seal index; the evidence here is the signed sample, not a sealed corpus bundle.",
+ "sample_verifier": {
+  "exit": 0,
+  "out": "VERDICT: VERIFIED (CAIN-A75-046, 1 record(s), verdicts ['SOUND'])\n",
+  "argv": [
+   "verify_offline.py",
+   "run.json",
+   "--pinned-key",
+   "<public_key.txt>"
+  ]
+ },
+ "files": [
+  {
+   "file": "sample/findings.json",
+   "sha256": "634306457bd597ec3d0a2b1b4cf713adde5b768cc28b0967280da8161512ee4b",
+   "bytes": 15529
+  },
+  {
+   "file": "sample/manifest.json",
+   "sha256": "efa6332d9f77d5d7be8162438e490d5420aa2674706d9de5a6bef14880039667",
+   "bytes": 743
+  },
+  {
+   "file": "sample/report.md",
+   "sha256": "b92809ffdfb4da192f684ae912a3eb4dc9707798d2d41e3bd75beebf96a70d61",
+   "bytes": 2200
+  },
+  {
+   "file": "sample/signed-sample/manifest.json",
+   "sha256": "97e495523e443cd566ecd59c3df420a9b795265d2003464e6a8f5ee6fac8319b",
+   "bytes": 550
+  },
+  {
+   "file": "sample/signed-sample/public_key.txt",
+   "sha256": "59d8a5369a8f8e00b68a4713c92011bf553c41264edf2bc5d116e980fe17c89c",
+   "bytes": 45
+  },
+  {
+   "file": "sample/signed-sample/report.md",
+   "sha256": "119b18faec79cd52998c323fdff8abd434ab04d5d803bca06d346871a2f13a63",
+   "bytes": 1219
+  },
+  {
+   "file": "sample/signed-sample/run.json",
+   "sha256": "c421f1517cea13dc1bcd23fa83b3c0f22aad380ebfa2e56dbf8593bdb0d2061e",
+   "bytes": 10318
+  },
+  {
+   "file": "sample/signed-sample/verify_offline.py",
+   "sha256": "e0c10d6055774f178370c534ce758bece4b9f8b690859c15b7ab32b3f0e79f72",
+   "bytes": 13645
+  }
+ ],
+ "verify_command": "cd sample/signed-sample && python3 -I verify_offline.py run.json --pinned-key $(cat public_key.txt)"
+}
